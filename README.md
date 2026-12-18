@@ -12,19 +12,14 @@ It plans, searches with tools, writes an answer with **page-level citations**, f
 
 ```mermaid
 flowchart TD
-    Q([Question]) --> P[Planner<br/>1 sub-query, or 2-3 for comparisons]
-    P -->|"Send: one worker per sub-query (parallel)"| W1[Retrieval worker 1]
-    P --> W2[Retrieval worker 2]
-    subgraph Agent ["Agentic core: the LLM chooses its tools (max 4 steps)"]
-        W1 --- T["list_papers · search_papers(source) · get_page · web_search (optional)"]
-    end
-    W1 --> S[Synthesizer<br/>answer + citations]
-    W2 --> S
-    S --> V{Verifier<br/>rules + LLM claim check}
-    V -->|every claim supported| F[Finalize]
-    V -->|unsupported: retry once| S
-    V -->|still unsupported| F
-    F --> A([Answer · partial answer · "Insufficient evidence"])
+    Q(["Question"]) --> P["Planner"]
+    P -->|"One worker per sub-query"| W["Retrieval workers"]
+    W --- T["Tools: list papers, search papers, get page, optional web search"]
+    W -->|"Retrieved evidence"| S["Synthesizer"]
+    S -->|"Answer and citations"| V{"Verifier"}
+    V -->|"Supported or retry exhausted"| F["Finalize"]
+    V -->|"Unsupported, retry available"| S
+    F --> A(["Answer, partial answer, or insufficient evidence"])
 ```
 
 **Workflow or agent?** Both, on purpose. The skeleton (plan → fan-out → synthesize → verify) is a deterministic
