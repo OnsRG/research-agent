@@ -1,0 +1,16 @@
+{
+  "config": "no_get_page",
+  "date": "2026-12-18",
+  "sequential": true,
+  "models": {
+    "planner": "moonshot/kimi-k3",
+    "worker": "moonshot/kimi-k3",
+    "synthesizer": "moonshot/kimi-k3",
+    "verifier": "moonshot/kimi-k3",
+    "judge": "moonshot/kimi-k3"
+  },
+  "top_k": 5,
+  "max_worker_steps": 4,
+  "max_sub_queries": 3,
+  "allow_web_search": false
+}

@@ -1,0 +1,423 @@
+[
+  {
+    "id": "s01",
+    "type": "single_hop",
+    "question": "On which two interactive decision-making benchmarks did ReAct report results, and by how much did it improve the success rate over imitation and reinforcement learning methods?",
+    "gold_answer": "ALFWorld and WebShop; ReAct improved the absolute success rate by 34% and 10% respectively.",
+    "gold_sources": [
+      {
+        "paper": "2210.03629",
+        "terms": [
+          "ALFWorld",
+          "WebShop"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s02",
+    "type": "single_hop",
+    "question": "According to the study of how language models use long input contexts, where does the position of relevant information help most, and where does performance drop?",
+    "gold_answer": "Performance is highest when the relevant information is at the beginning or the end of the input context, and drops significantly when it is in the middle (a U-shaped curve).",
+    "gold_sources": [
+      {
+        "paper": "2307.03172",
+        "terms": [
+          "U-shaped"
+        ]
+      }
+    ],
+    "ablation": true
+  },
+  {
+    "id": "s03",
+    "type": "single_hop",
+    "question": "What kind of special tokens does Self-RAG train a language model to generate, and what are they used for?",
+    "gold_answer": "Reflection tokens (a Retrieve token and critique tokens for relevance, support and utility) that let the model decide when to retrieve and critique its own retrieved passages and generations.",
+    "gold_sources": [
+      {
+        "paper": "2310.11511",
+        "terms": [
+          "reflection tokens"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s04",
+    "type": "single_hop",
+    "question": "What does the retrieval evaluator in Corrective RAG do, and which actions can it trigger?",
+    "gold_answer": "A lightweight evaluator scores how relevant the retrieved documents are to the query and returns a confidence that triggers one of three actions: Correct, Incorrect or Ambiguous (refine the documents, fall back to web search, or combine both).",
+    "gold_sources": [
+      {
+        "paper": "2401.15884",
+        "terms": [
+          "retrieval evaluator"
+        ]
+      }
+    ],
+    "ablation": true
+  },
+  {
+    "id": "s05",
+    "type": "single_hop",
+    "question": "How does Adaptive-RAG decide which retrieval strategy to use for an incoming question?",
+    "gold_answer": "A smaller trained classifier predicts the complexity of the query and routes it to no retrieval, single-step retrieval or multi-step retrieval.",
+    "gold_sources": [
+      {
+        "paper": "2403.14403",
+        "terms": [
+          "complexity",
+          "classifier"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s06",
+    "type": "single_hop",
+    "question": "Which components make up the generative agent architecture?",
+    "gold_answer": "A memory stream that records experiences in natural language, retrieval of relevant memories, reflection that synthesizes higher-level inferences, and planning.",
+    "gold_sources": [
+      {
+        "paper": "2304.03442",
+        "terms": [
+          "memory stream"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s07",
+    "type": "single_hop",
+    "question": "Which problem does MemGPT address, and what technique does it borrow to solve it?",
+    "gold_answer": "The limited context window of LLMs; it uses virtual context management inspired by the hierarchical memory of operating systems, moving information between a main context and external storage.",
+    "gold_sources": [
+      {
+        "paper": "2310.08560",
+        "terms": [
+          "virtual context"
+        ]
+      }
+    ],
+    "ablation": true
+  },
+  {
+    "id": "s08",
+    "type": "single_hop",
+    "question": "In HuggingGPT, which stages does the workflow go through from the user request to the final response?",
+    "gold_answer": "Task planning, model selection, task execution and response generation.",
+    "gold_sources": [
+      {
+        "paper": "2303.17580",
+        "terms": [
+          "model selection"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s09",
+    "type": "single_hop",
+    "question": "On the Game of 24 task, what success rate did Tree of Thoughts reach compared with chain-of-thought prompting using GPT-4?",
+    "gold_answer": "Tree of Thoughts solved 74% of the tasks, versus 4% for chain-of-thought prompting.",
+    "gold_sources": [
+      {
+        "paper": "2305.10601",
+        "terms": [
+          "Game of 24"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s10",
+    "type": "single_hop",
+    "question": "How many distinct environments does AgentBench use to evaluate LLMs as agents, and what are some of them?",
+    "gold_answer": "Eight environments, including operating system, database, knowledge graph, digital card game, lateral thinking puzzles, house-holding, web shopping and web browsing.",
+    "gold_sources": [
+      {
+        "paper": "2308.03688",
+        "terms": [
+          "lateral thinking"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m01",
+    "type": "multi_hop",
+    "question": "Compare how Self-RAG and Corrective RAG each decide whether the retrieved information is good enough to use.",
+    "gold_answer": "Self-RAG trains the language model itself to emit reflection tokens that decide when to retrieve and critique the relevance and support of passages. Corrective RAG instead uses a separate lightweight retrieval evaluator that scores the retrieved documents and triggers correct, incorrect or ambiguous actions, including web search.",
+    "gold_sources": [
+      {
+        "paper": "2310.11511",
+        "terms": [
+          "reflection tokens"
+        ]
+      },
+      {
+        "paper": "2401.15884",
+        "terms": [
+          "retrieval evaluator"
+        ]
+      }
+    ],
+    "ablation": true
+  },
+  {
+    "id": "m02",
+    "type": "multi_hop",
+    "question": "How do Generative Agents and MemGPT each manage an agent's memory?",
+    "gold_answer": "Generative Agents keep a memory stream of natural-language observations, retrieve memories by recency, importance and relevance, and periodically synthesize reflections. MemGPT manages a limited main context plus external storage, with the LLM moving information in and out through function calls, like virtual memory paging in an operating system.",
+    "gold_sources": [
+      {
+        "paper": "2304.03442",
+        "terms": [
+          "memory stream"
+        ]
+      },
+      {
+        "paper": "2310.08560",
+        "terms": [
+          "main context"
+        ]
+      }
+    ],
+    "ablation": true
+  },
+  {
+    "id": "m03",
+    "type": "multi_hop",
+    "question": "How do ReAct and Toolformer differ in the way the language model is guided or taught to use external tools?",
+    "gold_answer": "ReAct prompts a frozen LLM with few-shot examples that interleave reasoning traces and actions. Toolformer fine-tunes the model in a self-supervised way on text augmented with API calls that the model itself decided to insert.",
+    "gold_sources": [
+      {
+        "paper": "2210.03629",
+        "terms": [
+          "few-shot"
+        ]
+      },
+      {
+        "paper": "2302.04761",
+        "terms": [
+          "self-supervised"
+        ]
+      }
+    ],
+    "ablation": true
+  },
+  {
+    "id": "m04",
+    "type": "multi_hop",
+    "question": "How do MetaGPT and AutoGen each organize several LLM agents to work together?",
+    "gold_answer": "MetaGPT encodes human standard operating procedures into an assembly-line workflow with specialized roles and structured outputs. AutoGen provides customizable conversable agents and conversation programming so that agents can talk to each other, to tools and to humans.",
+    "gold_sources": [
+      {
+        "paper": "2308.00352",
+        "terms": [
+          "SOP"
+        ]
+      },
+      {
+        "paper": "2308.08155",
+        "terms": [
+          "conversable"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m05",
+    "type": "multi_hop",
+    "question": "What is the difference between Plan-and-Solve prompting and Tree of Thoughts for improving LLM reasoning?",
+    "gold_answer": "Plan-and-Solve is a zero-shot prompt that asks the model to first devise a plan and then carry it out step by step along a single reasoning path, reducing missing-step errors. Tree of Thoughts explores several reasoning paths as a search over thoughts, with evaluation, lookahead and backtracking.",
+    "gold_sources": [
+      {
+        "paper": "2305.04091",
+        "terms": [
+          "Plan-and-Solve"
+        ]
+      },
+      {
+        "paper": "2305.10601",
+        "terms": [
+          "backtrack"
+        ]
+      }
+    ],
+    "ablation": true
+  },
+  {
+    "id": "m06",
+    "type": "multi_hop",
+    "question": "How do ToolLLM and HuggingGPT each choose which tools or models to use for a task?",
+    "gold_answer": "ToolLLM trains an API retriever that recommends relevant APIs from a large set of real-world APIs and uses a depth-first search-based decision tree for reasoning. HuggingGPT lets the LLM plan the tasks and then select expert models from Hugging Face based on their descriptions.",
+    "gold_sources": [
+      {
+        "paper": "2307.16789",
+        "terms": [
+          "API retriever"
+        ]
+      },
+      {
+        "paper": "2303.17580",
+        "terms": [
+          "model selection"
+        ]
+      }
+    ],
+    "ablation": true
+  },
+  {
+    "id": "m07",
+    "type": "multi_hop",
+    "question": "How does retrieval work in the original RAG model compared with Self-RAG?",
+    "gold_answer": "The original RAG model always retrieves a fixed number of passages with a dense retriever and conditions a seq2seq generator (BART) on them. Self-RAG retrieves on demand, only when its retrieve token indicates it is needed, and critiques the retrieved passages.",
+    "gold_sources": [
+      {
+        "paper": "2005.11401",
+        "terms": [
+          "BART"
+        ]
+      },
+      {
+        "paper": "2310.11511",
+        "terms": [
+          "reflection tokens"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m08",
+    "type": "multi_hop",
+    "question": "What does the long-context study suggest about stuffing many retrieved passages into a prompt, and how does Corrective RAG reduce irrelevant content in retrieved documents?",
+    "gold_answer": "Models use information less reliably as the context grows and when the relevant content sits in the middle, so adding more passages can hurt. Corrective RAG applies a decompose-then-recompose step that keeps key sentences and filters out irrelevant parts, with web search as a fallback.",
+    "gold_sources": [
+      {
+        "paper": "2307.03172",
+        "terms": [
+          "U-shaped"
+        ]
+      },
+      {
+        "paper": "2401.15884",
+        "terms": [
+          "decompose-then-recompose"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u01",
+    "type": "unanswerable",
+    "question": "What pass@1 accuracy did Reflexion achieve on the HumanEval coding benchmark?",
+    "gold_answer": "ABSTAIN",
+    "kind": "held_out_paper_detail",
+    "check_terms": [
+      [
+        "Reflexion",
+        "HumanEval",
+        "pass@1"
+      ]
+    ],
+    "ablation": true
+  },
+  {
+    "id": "u02",
+    "type": "unanswerable",
+    "question": "How many times more unique items did Voyager collect in Minecraft compared with previous methods?",
+    "gold_answer": "ABSTAIN",
+    "kind": "held_out_paper_detail",
+    "check_terms": [
+      [
+        "Voyager",
+        "unique items"
+      ]
+    ]
+  },
+  {
+    "id": "u03",
+    "type": "unanswerable",
+    "question": "How many API calls did the Gorilla paper include from TorchHub and TensorHub when constructing APIBench?",
+    "gold_answer": "ABSTAIN",
+    "kind": "held_out_paper_detail",
+    "check_terms": [
+      [
+        "TorchHub",
+        "94 API calls",
+        "TensorHub",
+        "696 API calls"
+      ]
+    ],
+    "ablation": true
+  },
+  {
+    "id": "u04",
+    "type": "unanswerable",
+    "question": "How many GPU hours were needed to train the Reflexion agent on ALFWorld?",
+    "gold_answer": "ABSTAIN",
+    "kind": "held_out_paper_detail",
+    "check_terms": [
+      [
+        "Reflexion",
+        "GPU hours"
+      ]
+    ]
+  },
+  {
+    "id": "u05",
+    "type": "unanswerable",
+    "question": "What reward model architecture does MemGPT use to learn when to move data between memory tiers?",
+    "gold_answer": "ABSTAIN",
+    "kind": "false_premise",
+    "check_terms": [
+      [
+        "MemGPT",
+        "reward model"
+      ]
+    ],
+    "ablation": true
+  },
+  {
+    "id": "u06",
+    "type": "unanswerable",
+    "question": "How many GPU hours were needed to train AutoGen's conversable agents?",
+    "gold_answer": "ABSTAIN",
+    "kind": "false_premise",
+    "check_terms": [
+      [
+        "AutoGen",
+        "GPU hours"
+      ]
+    ]
+  },
+  {
+    "id": "u07",
+    "type": "unanswerable",
+    "question": "By how much did Self-Refine improve GPT-4 on average across its evaluation tasks?",
+    "gold_answer": "ABSTAIN",
+    "kind": "other_paper_detail",
+    "check_terms": [
+      [
+        "Self-Refine",
+        "GPT-4",
+        "average improvement"
+      ]
+    ],
+    "ablation": true
+  },
+  {
+    "id": "u08",
+    "type": "unanswerable",
+    "question": "What reduction in hallucinated list entries did Chain-of-Verification report on Wikidata list questions?",
+    "gold_answer": "ABSTAIN",
+    "kind": "other_paper_detail",
+    "check_terms": [
+      [
+        "Chain-of-Verification"
+      ]
+    ]
+  }
+]
